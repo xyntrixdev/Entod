@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>☠️ APOCALYPSE DDOS v10.0</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Nuclear Warning -->
+    <div class="nuclear-warning">
+        <div class="warning-content">
+            <i class="fas fa-radiation"></i>
+            <h2>PERINGATAN NUKLIR</h2>
+            <p>Tools ini hanya untuk <strong>PENETRATION TESTING dengan IZIN TERTULIS</strong></p>
+            <p>Penggunaan tanpa izin = <strong>PIDANA 20+ TAHUN PENJARA</strong></p>
+            <button id="acceptWarning" class="warning-btn">SAYA MENERIMA RISIKO</button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-skull-crossbones"></i>
+                <h1>APOCALYPSE <span class="v10">v10.0</span></h1>
+                <span class="subtitle">QUANTUM DDOS WARFARE</span>
+            </div>
+            <div class="status-panel">
+                <div class="status-item">
+                    <span class="status-label">STATUS:</span>
+                    <span class="status-value" id="globalStatus">READY</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">THREADS:</span>
+                    <span class="status-value" id="threadCount">0</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">PACKETS:</span>
+                    <span class="status-value" id="packetCount">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Target Section -->
+        <section class="target-section">
+            <div class="section-title">
+                <i class="fas fa-crosshairs"></i>
+                <h2>TARGET LOCK</h2>
+            </div>
+            <div class="target-input-group">
+                <input type="text" id="targetUrl" placeholder="https://target.com" value="">
+                <div class="target-options">
+                    <label>
+                        <input type="checkbox" id="httpsOnly" checked> Force HTTPS
+                    </label>
+                    <label>
+                        <input type="checkbox" id="resolveDNS" checked> Resolve DNS
+                    </label>
+                </div>
+                <button id="lockTarget" class="btn-lock">
+                    <i class="fas fa-lock"></i> LOCK TARGET
+                </button>
+            </div>
+        </section>
+
+        <!-- Attack Dashboard -->
+        <section class="attack-dashboard">
+            <div class="section-title">
+                <i class="fas fa-fire"></i>
+                <h2>NUCLEAR ARSENAL</h2>
+            </div>
+
+            <!-- Attack Categories Tabs -->
+            <div class="category-tabs">
+                <button class="tab-btn active" data-tab="slow">☠️ SLOW ATTACK</button>
+                <button class="tab-btn" data-tab="flood">🌊 FLOOD ATTACK</button>
+                <button class="tab-btn" data-tab="resource">💀 RESOURCE KILL</button>
+                <button class="tab-btn" data-tab="bypass">🛡️ BYPASS SYSTEM</button>
+                <button class="tab-btn" data-tab="multi">⚡ MULTI VECTOR</button>
+                <button class="tab-btn" data-tab="ultimate">☢️ ULTIMATE</button>
+            </div>
+
+            <!-- Attack Grid -->
+            <div class="attack-grid">
+                <!-- SLOW ATTACKS -->
+                <div class="tab-content active" id="slow-tab">
+                    <div class="attack-category">
+                        <h3><i class="fas fa-tachometer-alt"></i> SLOWLORIS FAMILY</h3>
+                        <div class="method-grid">
+                            <!-- Slow Methods will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FLOOD ATTACKS -->
+                <div class="tab-content" id="flood-tab">
+                    <div class="attack-category">
+                        <h3><i class="fas fa-water"></i> FLOOD FAMILY</h3>
+                        <div class="method-grid">
+                            <!-- Flood Methods will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RESOURCE KILL -->
+                <div class="tab-content" id="resource-tab">
+                    <div class="attack-category">
+                        <h3><i class="fas fa-microchip"></i> RESOURCE DESTROYER</h3>
+                        <div class="method-grid">
+                            <!-- Resource Methods will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BYPASS SYSTEM -->
+                <div class="tab-content" id="bypass-tab">
+                    <div class="attack-category">
+                        <h3><i class="fas fa-shield-alt"></i> BYPASS SYSTEMS</h3>
+                        <div class="method-grid">
+                            <!-- Bypass Methods will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MULTI VECTOR -->
+                <div class="tab-content" id="multi-tab">
+                    <div class="attack-category">
+                        <h3><i class="fas fa-layer-group"></i> MULTI VECTOR COMBO</h3>
+                        <div class="method-grid">
+                            <!-- Multi Methods will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ULTIMATE -->
+                <div class="tab-content" id="ultimate-tab">
+                    <div class="attack-category ultimate-section">
+                        <h3><i class="fas fa-radiation"></i> ULTIMATE DESTROYER</h3>
+                        <div class="warning-ultimate">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <p>AKTIFKAN HANYA JIKA TARGET SUDAH DOWN!</p>
+                        </div>
+                        <div class="method-grid">
+                            <!-- Ultimate Methods will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Control Panel -->
+        <section class="control-panel">
+            <div class="section-title">
+                <i class="fas fa-gamepad"></i>
+                <h2>WAR CONTROL</h2>
+            </div>
+            <div class="controls">
+                <button id="startAll" class="btn-start">
+                    <i class="fas fa-play"></i> LAUNCH ALL WEAPONS
+                </button>
+                <button id="stopAll" class="btn-stop">
+                    <i class="fas fa-stop"></i> EMERGENCY STOP
+                </button>
+                <div class="intensity-control">
+                    <label for="intensity">INTENSITY: <span id="intensityValue">100%</span></label>
+                    <input type="range" id="intensity" min="1" max="100" value="100">
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Monitor -->
+        <section class="live-monitor">
+            <div class="section-title">
+                <i class="fas fa-tv"></i>
+                <h2>LIVE WAR MONITOR</h2>
+            </div>
+            <div class="monitor-grid">
+                <div class="monitor-card">
+                    <h4><i class="fas fa-bolt"></i> REQUESTS/SEC</h4>
+                    <div class="monitor-value" id="reqPerSec">0</div>
+                </div>
+                <div class="monitor-card">
+                    <h4><i class="fas fa-database"></i> TOTAL DATA</h4>
+                    <div class="monitor-value" id="totalData">0 MB</div>
+                </div>
+                <div class="monitor-card">
+                    <h4><i class="fas fa-plug"></i> CONNECTIONS</h4>
+                    <div class="monitor-value" id="connections">0</div>
+                </div>
+                <div class="monitor-card">
+                    <h4><i class="fas fa-heartbeat"></i> SUCCESS RATE</h4>
+                    <div class="monitor-value" id="successRate">0%</div>
+                </div>
+            </div>
+            <div class="log-container">
+                <div class="log-header">
+                    <h4><i class="fas fa-terminal"></i> COMBAT LOG</h4>
+                    <button id="clearLog"><i class="fas fa-trash"></i></button>
+                </div>
+                <div class="log-content" id="combatLog">
+                    <div class="log-entry">[SYSTEM] Apocalypse v10.0 Ready</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Active Attacks -->
+        <section class="active-attacks">
+            <div class="section-title">
+                <i class="fas fa-fighter-jet"></i>
+                <h2>ACTIVE WEAPONS</h2>
+            </div>
+            <div class="active-list" id="activeAttacks">
+                <div class="no-active">No active weapons</div>
+            </div>
+        </section>
+
+        <!-- Footer Legal -->
+        <footer class="legal-footer">
+            <div class="legal-warning">
+                <i class="fas fa-gavel"></i>
+                <p>FOR AUTHORIZED PENETRATION TESTING ONLY • UNAUTHORIZED USE = 20+ YEARS PRISON</p>
+            </div>
+            <div class="copyright">
+                <p>APOCALYPSE DDOS v10.0 • QUANTUM WARFARE SYSTEM • © 2024 SECURITY RESEARCH</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
